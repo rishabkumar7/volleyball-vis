@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>VolleyVis Playbook</title>
+  <meta name="description" content="An interactive 3D volleyball playbook: learn the rules and rotations, save plays and share them with your team." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="stage"></div>
+
+  <header class="brand">
+    <div class="logo"><span class="ball-dot"></span>VOLLEY<em>VIS</em></div>
+    <div class="tag-line">Rules &amp; plays in 3D</div>
+  </header>
+
+  <div id="account">
+    <button id="myPlaysBtn" class="pill" type="button" aria-controls="drawer">Sign in</button>
+  </div>
+
+  <aside id="drawer" hidden aria-label="My plays">
+    <div class="drawer-head">
+      <span class="drawer-kicker">VolleyVis Playbook</span>
+      <button class="close" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="drawerBody"></div>
+  </aside>
+
+  <nav id="chapters" aria-label="Chapters"></nav>
+
+  <section id="caption" aria-live="polite">
+    <div id="captionKicker"></div>
+    <h1 id="captionText"></h1>
+  </section>
+
+  <aside id="info">
+    <button id="infoToggle" aria-label="Toggle rule details">
+      <span id="infoKicker"></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h2 id="infoTitle"></h2>
+    <p id="infoBody"></p>
+    <ul id="infoFacts"></ul>
+  </aside>
+
+  <div id="score" hidden></div>
+  <div id="stamp"></div>
+
+  <div id="tooltip" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <div class="tt-role"></div>
+    <div class="tt-about"></div>
+  </div>
+
+  <footer id="controls">
+    <div class="group steps">
+      <button id="prev" class="icon" aria-label="Previous step" title="Previous (←)">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <div id="dots"></div>
+      <button id="next" class="icon" aria-label="Next step" title="Next (→)">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+    <div class="group">
+      <button id="replay" class="pill" title="Replay (R)">
+        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" /></svg><span class="txt">Replay</span>
+      </button>
+      <button id="auto" class="pill" aria-pressed="false" title="Autoplay (Space)">
+        <svg viewBox="0 0 24 24"><path d="M7 5l10 7-10 7z" /></svg><span class="txt">Auto</span>
+      </button>
+      <button id="speed" class="pill" title="Slow motion (S)">1×</button>
+      <button id="labelsBtn" class="pill" aria-pressed="true" title="Labels (L)">Labels</button>
+    </div>
+    <div class="group cams" role="group" aria-label="Camera">
+      <button data-cam="broadcast" title="Broadcast (1)">Broadcast</button>
+      <button data-cam="side" title="Side (2)">Side</button>
+      <button data-cam="top" title="Top (3)">Top</button>
+      <button data-cam="net" title="Net (4)">Net</button>
+      <button data-cam="opp" title="Opponent (5)">Far end</button>
+    </div>
+  </footer>
+
+  <div id="intro">Drag to orbit · scroll to zoom · click a player · ← → to step</div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
